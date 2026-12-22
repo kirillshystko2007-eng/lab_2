@@ -1,0 +1,366 @@
+/* ==========================================================
+   Резюме Кирила Шистка
+   Зміст: 1. Основа  2. Шапка  3. Макет  4. Розділи
+          5. Проєкти  6. Навички  7. Контакти  8. Нічна тема
+          9. Відгуки, форма та дані системи  10. Адаптивність
+   Кольорові змінні задано в <style> файлу index.html
+   ========================================================== */
+
+/* 1. Основа ------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* padding і border входять у ширину */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+p,
+ul {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+/* Псевдокласи */
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent-on-dark);
+  outline-offset: 3px;
+}
+
+/* Селектори атрибутів */
+a[target="_blank"]::after {
+  content: " ↗";
+}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+/* 2. Шапка -------------------------------------------------- */
+.site-header {
+  padding: 4rem max(1.5rem, calc((100% - 66rem) / 2)) 1.5rem;
+  color: var(--header-text);
+  background-color: var(--header-bg);
+}
+
+.site-header h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+.site-header p {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--header-text);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:active {
+  border-bottom-color: var(--accent-on-dark);
+}
+
+/* 3. Макет: CSS Grid ---------------------------------------- */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 4rem;
+  max-width: 69rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* 4. Розділи ------------------------------------------------ */
+section h2 {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.625rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+section h3 {
+  margin-bottom: 0.375rem;
+  font-size: 1.125rem;
+}
+
+article ul {
+  padding-left: 1.25rem;
+}
+
+#experience article:not(:last-child) {
+  margin-bottom: 1.5rem;
+}
+
+#about p {
+  max-width: 60ch;
+  font-size: 1.1875rem;
+}
+
+/* 5. Проєкти ------------------------------------------------ */
+.projects {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.card:hover {
+  color: var(--paper);
+  background-color: var(--ink);
+}
+
+/* 6. Навички ------------------------------------------------ */
+.tags,
+.languages {
+  padding: 0;
+  list-style: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.tags li {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+}
+
+.languages li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.languages li:last-child {
+  border-bottom: 0;
+}
+
+.languages span {
+  color: var(--muted);
+}
+
+/* 7. Контакти: селектор ID ----------------------------------- */
+#contacts {
+  padding: 2.5rem max(1.5rem, calc((100% - 66rem) / 2));
+  border-top: 1px solid var(--line);
+}
+
+#contacts h2 {
+  margin-bottom: 0.75rem;
+}
+
+#contacts address {
+  font-style: normal;
+}
+
+/* 8. Нічна тема: клас додає script.js ------------------------- */
+body.dark {
+  --ink: #f1ece4;
+  --paper: #1d1915;
+  --muted: #b3aba0;
+  --line: #4a433b;
+  --accent: #ff8a4c;
+  color-scheme: dark;
+}
+
+/* 9. Відгуки, форма та дані системи --------------------------- */
+button {
+  padding: 0.5rem 1rem;
+  color: var(--ink);
+  background-color: transparent;
+  font: inherit;
+  border: 1px solid currentcolor;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-on-dark);
+  outline-offset: 2px;
+}
+
+#theme-toggle {
+  margin-top: 1.25rem;
+  color: var(--header-text);
+}
+
+#theme-toggle:hover {
+  color: var(--header-bg);
+  background-color: var(--accent-on-dark);
+}
+
+.note,
+.review-author {
+  color: var(--muted);
+}
+
+.review {
+  padding: 1.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.review:not(:last-child) {
+  border-bottom: 1px solid var(--line);
+}
+
+.review-author {
+  margin-top: 0.5rem;
+}
+
+#contacts address + h2 {
+  margin-top: 2.5rem;
+}
+
+#system-info {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.375rem 1.5rem;
+  margin: 0;
+}
+
+#system-info dt {
+  color: var(--muted);
+}
+
+#system-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#feedback {
+  width: min(30rem, calc(100% - 2rem));
+  padding: 1.75rem;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+#feedback::backdrop {
+  background-color: rgb(0 0 0 / 0.65);
+}
+
+#feedback label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+#feedback input,
+#feedback textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  background-color: transparent;
+  font: inherit;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.form-buttons [type="submit"] {
+  color: var(--paper);
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+
+/* 10. Адаптивність -------------------------------------------- */
+@media (max-width: 720px) {
+  .site-header {
+    padding-top: 2.5rem;
+  }
+
+  .site-nav ul {
+    margin-top: 1.75rem;
+  }
+
+  .layout {
+    grid-template-columns: 1fr; /* дві колонки стають однією */
+    gap: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  #system-info {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  #system-info dd {
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    transition: none;
+  }
+}

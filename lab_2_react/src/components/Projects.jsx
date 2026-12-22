@@ -19,15 +19,22 @@ const projects = [
 
 function Projects() {
   return (
-    <section id="projects">
-      <h2>Проєкти</h2>
-      {projects.map((project) => (
-        <ProjectCard
-          key={project.title}
-          title={project.title}
-          description={project.description}
-        />
-      ))}
+    <section
+      id="projects"
+      className="rounded-xl border border-stone-300 bg-white p-6 shadow-lg sm:p-8 dark:border-stone-800 dark:bg-stone-900"
+    >
+      <h2 className="mb-5 font-serif text-2xl font-bold text-orange-700 dark:text-orange-400">
+        Проєкти
+      </h2>
+      <div className="grid gap-4">
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.title}
+            title={project.title}
+            description={project.description}
+          />
+        ))}
+      </div>
     </section>
   );
 }

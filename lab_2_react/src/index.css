@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Префікс dark: працює, коли на обгортці є клас dark */
+@custom-variant dark (&:where(.dark, .dark *));
